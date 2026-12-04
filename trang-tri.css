@@ -1,3 +1,30 @@
 p {color: red;
   font-size: 50px;
   }
+/* 1. Hình vuông viền xanh */
+.khung-vuong {
+  width: 120px;
+  height: 120px;
+  border: 3px solid #2563eb;
+  background-color: #dbeafe;
+  margin-bottom: 16px;
+}
+
+/* 2. Hình chữ nhật bo góc viền đứt nét */
+.khung-bo-goc {
+  width: 200px;
+  height: 80px;
+  border: 2px dashed #dc2626;
+  border-radius: 16px;
+  background-color: #fee2e2;
+  margin-bottom: 16px;
+}
+
+/* 3. Hình tròn hoàn hảo */
+.khung-tron {
+  width: 100px;
+  height: 100px;
+  border: 3px solid #16a34a;
+  border-radius: 50%;
+  background-color: #dcfce7;
+}
