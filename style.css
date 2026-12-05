@@ -1,6 +1,6 @@
 body {
   background-color: lightgray;
-      {
+}
 .uia {
       text-align: center;
       font-weight: 700;
@@ -8,7 +8,7 @@ body {
 .uiaa{
       text-align: center;
       font-weight: normal;
-      margin-top: 4xp;
+      margin-top: 4px;
      }
 .uiaaa {
   font-weight: bold;     
