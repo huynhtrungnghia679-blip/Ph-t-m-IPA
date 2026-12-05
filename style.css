@@ -2,18 +2,15 @@ body {
   background-color: silver;
 }
 .uia {
-  color: white; 
       text-align: center;
       font-weight: 700;
      }
 .uiaa{
-  color: white; 
       text-align: center;
       font-weight: normal;
       margin-top: 1px;
      }
 .uiaaa {
-  color: white; 
   font-weight: bold;  
   text-align: center;
   margin-top: 5rem;     
