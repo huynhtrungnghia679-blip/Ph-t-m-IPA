@@ -1,7 +1,12 @@
-.uia {text-align: center;
+body {
+  background-color: lightgray;
+      {
+.uia {
+      text-align: center;
       font-weight: 700;
      }
-.uiaa{text-align: center;
+.uiaa{
+      text-align: center;
       font-weight: normal;
       margin-top: 8px;
      }
