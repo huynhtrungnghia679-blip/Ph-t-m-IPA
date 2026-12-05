@@ -1,2 +1,7 @@
-.uia {text-align: center;}
-.uia {color: red;}
+.uia {text-align: center;
+      font-weight: 700;
+     }
+.uiaa{text-align: center;
+      font-weight: normal;
+      margin-top: 8px;
+     }
