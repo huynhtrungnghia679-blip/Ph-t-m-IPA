@@ -1,17 +1,21 @@
 body {
-  background-color: lightgray;
+  background-color: dimgray;
 }
 .uia {
+  color: white; 
       text-align: center;
       font-weight: 700;
      }
 .uiaa{
+  color: white; 
       text-align: center;
       font-weight: normal;
       margin-top: 1px;
      }
 .uiaaa {
-  font-weight: bold;   
+  color: white; 
+  font-weight: bold;  
+  text-align: center;
   margin-top: 5rem;     
   margin-bottom: 1rem;   
 }
