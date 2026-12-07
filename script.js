@@ -31,98 +31,74 @@ function keuCach() {
   osc.stop(now + 0.01);
 }
 
-const NHOM = {
-  nguyenamdai: [
-    "mot.mp3", "hai.mp3", "ba.mp3", "bon.mp3", "nam.mp3"
-  ],
-  nguyenamngan: [
-    "sau.mp3", "bay.mp3", "tam.mp3", "chin.mp3", "muoi.mp3", "muoi-mot.mp3", "muoi-hai.mp3"
-  ],
-  nguyenamdoi: [
-    "muoi-ba.mp3", "muoi-bon.mp3", "muoi-lam.mp3", "muoi-sau.mp3",
-    "muoi-bay.mp3", "muoi-tam.mp3", "muoi-chin.mp3", "hai-muoi.mp3"
-  ],
-  phuamkhongrung: [
-    "hai-mot.mp3", "hai-hai.mp3", "hai-ba.mp3", "hai-bon.mp3", "hai-lam.mp3",
-    "hai-sau.mp3", "hai-bay.mp3", "hai-tam.mp3", "hai-chin.mp3"
-  ],
-  phuamrung: [
-    "ba-muoi.mp3", "ba-mot.mp3", "ba-hai.mp3", "ba-ba.mp3", "ba-bon.mp3",
-    "ba-lam.mp3", "ba-sau.mp3", "ba-bay.mp3", "ba-tam.mp3", "ba-chin.mp3",
-    "bon-muoi.mp3", "bon-mot.mp3", "bon-hai.mp3", "bon-ba.mp3", "bon-bon.mp3"
-  ]
+function chuanHoaChu(str) {
+  return (str || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]/g, "");
+}
+
+const NHOM_THEO_NUT = {
+  tatca: ["nguyenamdai", "nguyenamngan", "nguyenamdoi", "phuamkhongrung", "phuamrung"],
+  nguynam: ["nguyenamdai", "nguyenamngan", "nguyenamdoi"],
+  nguyenamdai: ["nguyenamdai"],
+  nguyenamngan: ["nguyenamngan"],
+  nguyenamdoi: ["nguyenamdoi"],
+  phuam: ["phuamkhongrung", "phuamrung"],
+  phuamkhongrung: ["phuamkhongrung"],
+  phuamrung: ["phuamrung"]
 };
 
-const MAP_NUT = {
-  tatca: null,
-  nguynam: [...NHOM.nguyenamdai, ...NHOM.nguyenamngan, ...NHOM.nguyenamdoi],
-  nguyenamdai: NHOM.nguyenamdai,
-  nguyenamngan: NHOM.nguyenamngan,
-  nguyenamdoi: NHOM.nguyenamdoi,
-  phuam: [...NHOM.phuamkhongrung, ...NHOM.phuamrung],
-  phuamkhongrung: NHOM.phuamkhongrung,
-  phuamrung: NHOM.phuamrung
-};
+function nhanDienNhomCuaDiv(div) {
+  const h3 = div.querySelector("h3");
+  const chuTieuDe = chuanHoaChu(h3 ? h3.textContent : "");
+  const chuClass = chuanHoaChu(div.className);
+  const gop = chuTieuDe + " " + chuClass;
 
-const dsDivAm = document.querySelectorAll("body > div")[1];
+  if (gop.includes("nguyenamdai")) return "nguyenamdai";
+  if (gop.includes("nguyenamngan")) return "nguyenamngan";
+  if (gop.includes("nguyenamdoi")) return "nguyenamdoi";
+  if (gop.includes("phuamkhongrung")) return "phuamkhongrung";
+  if (gop.includes("phuamrung")) return "phuamrung";
+  return null;
+}
 
 function locAm(idNut) {
-  const ds = MAP_NUT[idNut];
-  if (!dsDivAm) return;
+  const dsNhomHien = NHOM_THEO_NUT[idNut];
+  if (!dsNhomHien) return;
 
-  const nodes = Array.from(dsDivAm.children);
-  let cumHienTai = [];
-  let tieuDeNho = null;
-  let tieuDeLon = null;
+  const tatCaDiv = Array.from(document.querySelectorAll("body > div"));
+  const divDanhSach = tatCaDiv.find(d => d.querySelector("audio")) || tatCaDiv[1];
+  if (!divDanhSach) return;
 
-  function xuLyCum() {
-    if (!cumHienTai.length) return;
-    const audio = cumHienTai.find(el => el.tagName === "AUDIO");
-    const file = audio ? audio.getAttribute("src") : "";
-    const hien = !ds || ds.includes(file);
-    const kieu = hien ? "" : "none";
+  const cacDivCon = Array.from(divDanhSach.children).filter(el => el.tagName === "DIV");
 
-    cumHienTai.forEach(el => {
-      el.style.display = kieu;
-    });
-
-    if (hien) {
-      if (tieuDeNho) tieuDeNho.style.display = "";
-      if (tieuDeLon) tieuDeLon.style.display = "";
-    }
-  }
-
-  nodes.forEach(el => {
-    if (el.tagName === "H3") {
-      xuLyCum();
-      cumHienTai = [];
-      const chu = el.textContent.trim();
-      if (chu === "NGUYÊN ÂM" || chu === "PHỤ ÂM") {
-        tieuDeLon = el;
-        tieuDeNho = null;
-      } else {
-        tieuDeNho = el;
-      }
-      el.style.display = "none";
+  cacDivCon.forEach(div => {
+    const nhom = nhanDienNhomCuaDiv(div);
+    if (!nhom) {
+      div.style.display = "";
       return;
     }
-
-    cumHienTai.push(el);
-    if (el.tagName === "AUDIO") {
-      xuLyCum();
-      cumHienTai = [];
-    }
+    div.style.display = dsNhomHien.includes(nhom) ? "" : "none";
   });
 
-  xuLyCum();
-  if (!ds) {
-    dsDivAm.querySelectorAll("h3").forEach(h => (h.style.display = ""));
-  }
+  const coNguyenAm = dsNhomHien.some(n => n.startsWith("nguyenam"));
+  const coPhuAm = dsNhomHien.some(n => n.startsWith("phuam"));
+
+  divDanhSach.querySelectorAll("h3").forEach(h3 => {
+    const ten = chuanHoaChu(h3.textContent);
+    if (ten === "nguyenam") {
+      h3.style.display = coNguyenAm ? "" : "none";
+    } else if (ten === "phuam") {
+      h3.style.display = coPhuAm ? "" : "none";
+    }
+  });
 }
 
 document.querySelectorAll("button").forEach(nut => {
   nut.addEventListener("pointerdown", keuCach);
-  if (nut.id && Object.prototype.hasOwnProperty.call(MAP_NUT, nut.id)) {
+  if (nut.id && Object.prototype.hasOwnProperty.call(NHOM_THEO_NUT, nut.id)) {
     nut.addEventListener("click", () => locAm(nut.id));
   }
 });
