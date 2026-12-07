@@ -13,44 +13,24 @@ function keuCach() {
   const ctx = layAudioCtx();
   const now = ctx.currentTime;
 
-  const bufferSize = Math.floor(ctx.sampleRate * 0.02);
-  const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-  const data = buffer.getChannelData(0);
-  for (let i = 0; i < bufferSize; i++) {
-    data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.25));
-  }
-
-  const noise = ctx.createBufferSource();
-  noise.buffer = buffer;
-
-  const filter = ctx.createBiquadFilter();
-  filter.type = "bandpass";
-  filter.frequency.setValueAtTime(1600, now);
-  filter.Q.setValueAtTime(1.8, now);
-
-  const noiseGain = ctx.createGain();
-  noiseGain.gain.setValueAtTime(0.9, now);
-  noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.02);
-
-  noise.connect(filter);
-  filter.connect(noiseGain);
-  noiseGain.connect(ctx.destination);
-  noise.start(now);
-
   const osc = ctx.createOscillator();
-  const oscGain = ctx.createGain();
+  const gain = ctx.createGain();
+
   osc.type = "sine";
-  osc.frequency.setValueAtTime(520, now);
-  osc.frequency.exponentialRampToValueAtTime(110, now + 0.025);
+  osc.frequency.setValueAtTime(2800, now);
+  osc.frequency.exponentialRampToValueAtTime(900, now + 0.008);
 
-  oscGain.gain.setValueAtTime(0.5, now);
-  oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.025);
+  gain.gain.setValueAtTime(0.001, now);
+  gain.gain.linearRampToValueAtTime(0.25, now + 0.001);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.01);
 
-  osc.connect(oscGain);
-  oscGain.connect(ctx.destination);
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+
   osc.start(now);
-  osc.stop(now + 0.025);
+  osc.stop(now + 0.01);
 }
+
 const NHOM = {
   nguyenamdai: [
     "mot.mp3", "hai.mp3", "ba.mp3", "bon.mp3", "nam.mp3"
@@ -83,22 +63,61 @@ const MAP_NUT = {
   phuamkhongrung: NHOM.phuamkhongrung,
   phuamrung: NHOM.phuamrung
 };
+
+const dsDivAm = document.querySelectorAll("body > div")[1];
+
 function locAm(idNut) {
   const ds = MAP_NUT[idNut];
-  document.querySelectorAll("audio").forEach(audio => {
-    const file = audio.getAttribute("src");
+  if (!dsDivAm) return;
+
+  const nodes = Array.from(dsDivAm.children);
+  let cumHienTai = [];
+  let tieuDeNho = null;
+  let tieuDeLon = null;
+
+  function xuLyCum() {
+    if (!cumHienTai.length) return;
+    const audio = cumHienTai.find(el => el.tagName === "AUDIO");
+    const file = audio ? audio.getAttribute("src") : "";
     const hien = !ds || ds.includes(file);
     const kieu = hien ? "" : "none";
 
-    const br = audio.previousElementSibling;
-    const span2 = br ? br.previousElementSibling : null;
-    const span1 = span2 ? span2.previousElementSibling : null;
+    cumHienTai.forEach(el => {
+      el.style.display = kieu;
+    });
 
-    audio.style.display = kieu;
-    if (br) br.style.display = kieu;
-    if (span2) span2.style.display = kieu;
-    if (span1) span1.style.display = kieu;
+    if (hien) {
+      if (tieuDeNho) tieuDeNho.style.display = "";
+      if (tieuDeLon) tieuDeLon.style.display = "";
+    }
+  }
+
+  nodes.forEach(el => {
+    if (el.tagName === "H3") {
+      xuLyCum();
+      cumHienTai = [];
+      const chu = el.textContent.trim();
+      if (chu === "NGUYÊN ÂM" || chu === "PHỤ ÂM") {
+        tieuDeLon = el;
+        tieuDeNho = null;
+      } else {
+        tieuDeNho = el;
+      }
+      el.style.display = "none";
+      return;
+    }
+
+    cumHienTai.push(el);
+    if (el.tagName === "AUDIO") {
+      xuLyCum();
+      cumHienTai = [];
+    }
   });
+
+  xuLyCum();
+  if (!ds) {
+    dsDivAm.querySelectorAll("h3").forEach(h => (h.style.display = ""));
+  }
 }
 
 document.querySelectorAll("button").forEach(nut => {
