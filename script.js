@@ -1,105 +1,83 @@
-const AudioCtx = window.AudioContext || window.webkitAudioContext;
-let audioCtx;
-
-function layAudioCtx() {
-  if (!audioCtx) audioCtx = new AudioCtx();
-  if (audioCtx.state === "suspended") audioCtx.resume();
-  return audioCtx;
-}
-
-document.addEventListener("pointerdown", layAudioCtx, { once: true });
-
-function keuCach() {
-  const ctx = layAudioCtx();
-  const now = ctx.currentTime;
-
-  const osc = ctx.createOscillator();
-  const gain = ctx.createGain();
-
-  osc.type = "sine";
-  osc.frequency.setValueAtTime(2800, now);
-  osc.frequency.exponentialRampToValueAtTime(900, now + 0.008);
-
-  gain.gain.setValueAtTime(0.001, now);
-  gain.gain.linearRampToValueAtTime(0.25, now + 0.001);
-  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.01);
-
-  osc.connect(gain);
-  gain.connect(ctx.destination);
-
-  osc.start(now);
-  osc.stop(now + 0.01);
-}
-
-function chuanHoaChu(str) {
-  return (str || "")
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9]/g, "");
-}
-
-const NHOM_THEO_NUT = {
-  tatca: ["nguyenamdai", "nguyenamngan", "nguyenamdoi", "phuamkhongrung", "phuamrung"],
-  nguynam: ["nguyenamdai", "nguyenamngan", "nguyenamdoi"],
-  nguyenamdai: ["nguyenamdai"],
-  nguyenamngan: ["nguyenamngan"],
-  nguyenamdoi: ["nguyenamdoi"],
-  phuam: ["phuamkhongrung", "phuamrung"],
-  phuamkhongrung: ["phuamkhongrung"],
-  phuamrung: ["phuamrung"]
+const QUY_TAC_NHOM = {
+  tatca: ["nguyên âm dài", "nguyên âm ngắn", "nguyên âm đôi", "phụ âm không rung", "phụ âm rung"],
+  nguynam: ["nguyên âm dài", "nguyên âm ngắn", "nguyên âm đôi"],
+  nguyenamdai: ["nguyên âm dài"],
+  nguyenamngan: ["nguyên âm ngắn"],
+  nguyenamdoi: ["nguyên âm đôi"],
+  phuam: ["phụ âm không rung", "phụ âm rung"],
+  phuamkhongrung: ["phụ âm không rung"],
+  phuamrung: ["phụ âm rung"]
 };
 
-function nhanDienNhomCuaDiv(div) {
-  const h3 = div.querySelector("h3");
-  const chuTieuDe = chuanHoaChu(h3 ? h3.textContent : "");
-  const chuClass = chuanHoaChu(div.className);
-  const gop = chuTieuDe + " " + chuClass;
+const TAT_CA_NHOM = [
+  "nguyên âm dài",
+  "nguyên âm ngắn",
+  "nguyên âm đôi",
+  "phụ âm không rung",
+  "phụ âm rung"
+];
 
-  if (gop.includes("nguyenamdai")) return "nguyenamdai";
-  if (gop.includes("nguyenamngan")) return "nguyenamngan";
-  if (gop.includes("nguyenamdoi")) return "nguyenamdoi";
-  if (gop.includes("phuamkhongrung")) return "phuamkhongrung";
-  if (gop.includes("phuamrung") || gop.includes("phujamrung")) return "phuamrung";
-  return null;
+function timTieuDeLon(tenChu) {
+  return Array.from(document.querySelectorAll("h3")).find(
+    (h3) => h3.textContent.trim().toUpperCase() === tenChu
+  );
 }
 
-function locAm(idNut) {
-  const dsNhomHien = NHOM_THEO_NUT[idNut];
-  if (!dsNhomHien) return;
+function chonPhan(maNut, coCuon = true) {
+  const nhomHien = QUY_TAC_NHOM[maNut];
+  if (!nhomHien) return;
 
-  document.querySelectorAll("div").forEach(div => {
-    const nhom = nhanDienNhomCuaDiv(div);
-    if (!nhom) return;
-    div.style.display = dsNhomHien.includes(nhom) ? "" : "none";
+  TAT_CA_NHOM.forEach((tenNhom) => {
+    const bat = nhomHien.includes(tenNhom);
+    document.querySelectorAll("div").forEach((div) => {
+      if (div.classList.contains(tenNhom)) {
+        div.style.display = bat ? "" : "none";
+      }
+    });
   });
 
-  const coNguyenAm = dsNhomHien.some(n => n.startsWith("nguyenam"));
-  const coPhuAm = dsNhomHien.some(n => n.startsWith("phuam"));
+  const h3NguyenAm = timTieuDeLon("NGUYÊN ÂM");
+  const h3PhuAm = timTieuDeLon("PHỤ ÂM");
+  const coNguyenAm = nhomHien.some((n) => n.startsWith("nguyên âm"));
+  const coPhuAm = nhomHien.some((n) => n.startsWith("phụ âm"));
 
-  document.querySelectorAll("h3").forEach(h3 => {
-    const ten = chuanHoaChu(h3.textContent);
-    if (ten === "nguyenam") {
-      h3.style.display = coNguyenAm ? "" : "none";
-    } else if (ten === "phuam") {
-      h3.style.display = coPhuAm ? "" : "none";
-    } else if (ten === "nguyenamdai") {
-      h3.style.display = dsNhomHien.includes("nguyenamdai") ? "" : "none";
-    } else if (ten === "nguyenamngan") {
-      h3.style.display = dsNhomHien.includes("nguyenamngan") ? "" : "none";
-    } else if (ten === "nguyenamdoi") {
-      h3.style.display = dsNhomHien.includes("nguyenamdoi") ? "" : "none";
-    } else if (ten === "phuamkhongrung") {
-      h3.style.display = dsNhomHien.includes("phuamkhongrung") ? "" : "none";
-    } else if (ten === "phuamrung" || ten === "phujamrung") {
-      h3.style.display = dsNhomHien.includes("phuamrung") ? "" : "none";
+  if (h3NguyenAm) h3NguyenAm.style.display = coNguyenAm ? "" : "none";
+  if (h3PhuAm) h3PhuAm.style.display = coPhuAm ? "" : "none";
+
+  if (coCuon) {
+    let mucTieu = null;
+    if (maNut === "nguynam") {
+      mucTieu = h3NguyenAm;
+    } else if (maNut === "phuam") {
+      mucTieu = h3PhuAm;
+    } else if (maNut !== "tatca") {
+      const nhomDau = nhomHien[0];
+      mucTieu = Array.from(document.querySelectorAll("div")).find((div) =>
+        div.classList.contains(nhomDau)
+      );
     }
-  });
+
+    if (mucTieu) {
+      mucTieu.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
 }
 
-document.querySelectorAll("button").forEach(nut => {
-  nut.addEventListener("pointerdown", keuCach);
-  if (nut.id && Object.prototype.hasOwnProperty.call(NHOM_THEO_NUT, nut.id)) {
-    nut.addEventListener("click", () => locAm(nut.id));
+Object.keys(QUY_TAC_NHOM).forEach((maNut) => {
+  const nut = document.getElementById(maNut);
+  if (nut) {
+    nut.addEventListener("click", () => chonPhan(maNut, true));
   }
 });
+
+document.querySelectorAll("audio").forEach((audioHienTai) => {
+  audioHienTai.addEventListener("play", () => {
+    document.querySelectorAll("audio").forEach((audioKhac) => {
+      if (audioKhac !== audioHienTai) {
+        audioKhac.pause();
+      }
+    });
+  });
+});
+
+chonPhan("tatca", false);
