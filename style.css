@@ -17,15 +17,17 @@
 .uiaaaaa:active{
   background: gainsboro;
 }
-.nguyen-an-dai,.nguyen-an-don,.nguyen-an-doi,.phu-am-rung,.phu-am-khong-rung{
+.nguyen-an-dai,
+.nguyen-an-don,
+.nguyen-an-doi,
+.phu-am-rung,
+.phu-am-khong-rung{
   display: block;
   margin-botton:3rem;
 }
 .e{
   display: block;
   margin-bottom:3rem;
-}
-.e{
   border-style: solid;
   border-width: 2px;
   border-radius: 10px;
