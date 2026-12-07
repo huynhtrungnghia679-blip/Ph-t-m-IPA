@@ -60,7 +60,7 @@ function nhanDienNhomCuaDiv(div) {
   if (gop.includes("nguyenamngan")) return "nguyenamngan";
   if (gop.includes("nguyenamdoi")) return "nguyenamdoi";
   if (gop.includes("phuamkhongrung")) return "phuamkhongrung";
-  if (gop.includes("phuamrung")) return "phuamrung";
+  if (gop.includes("phuamrung") || gop.includes("phujamrung")) return "phuamrung";
   return null;
 }
 
@@ -68,30 +68,31 @@ function locAm(idNut) {
   const dsNhomHien = NHOM_THEO_NUT[idNut];
   if (!dsNhomHien) return;
 
-  const tatCaDiv = Array.from(document.querySelectorAll("body > div"));
-  const divDanhSach = tatCaDiv.find(d => d.querySelector("audio")) || tatCaDiv[1];
-  if (!divDanhSach) return;
-
-  const cacDivCon = Array.from(divDanhSach.children).filter(el => el.tagName === "DIV");
-
-  cacDivCon.forEach(div => {
+  document.querySelectorAll("div").forEach(div => {
     const nhom = nhanDienNhomCuaDiv(div);
-    if (!nhom) {
-      div.style.display = "";
-      return;
-    }
+    if (!nhom) return;
     div.style.display = dsNhomHien.includes(nhom) ? "" : "none";
   });
 
   const coNguyenAm = dsNhomHien.some(n => n.startsWith("nguyenam"));
   const coPhuAm = dsNhomHien.some(n => n.startsWith("phuam"));
 
-  divDanhSach.querySelectorAll("h3").forEach(h3 => {
+  document.querySelectorAll("h3").forEach(h3 => {
     const ten = chuanHoaChu(h3.textContent);
     if (ten === "nguyenam") {
       h3.style.display = coNguyenAm ? "" : "none";
     } else if (ten === "phuam") {
       h3.style.display = coPhuAm ? "" : "none";
+    } else if (ten === "nguyenamdai") {
+      h3.style.display = dsNhomHien.includes("nguyenamdai") ? "" : "none";
+    } else if (ten === "nguyenamngan") {
+      h3.style.display = dsNhomHien.includes("nguyenamngan") ? "" : "none";
+    } else if (ten === "nguyenamdoi") {
+      h3.style.display = dsNhomHien.includes("nguyenamdoi") ? "" : "none";
+    } else if (ten === "phuamkhongrung") {
+      h3.style.display = dsNhomHien.includes("phuamkhongrung") ? "" : "none";
+    } else if (ten === "phuamrung" || ten === "phujamrung") {
+      h3.style.display = dsNhomHien.includes("phuamrung") ? "" : "none";
     }
   });
 }
