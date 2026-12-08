@@ -1,4 +1,4 @@
-const tatca = document.getElementById("tatca");
+⁴const tatca = document.getElementById("tatca");
 const nguyenam = document.getElementById("nguyenam");
 const nguyenamdai = document.getElementById("nguyenamdai");
 const nguyenamngan = document.getElementById("nguyenamngan");
@@ -45,6 +45,17 @@ nguyenamngan.addEventListener("click", () => {
   }
 });
 
+nguyenamdoi.addEventListener("click", () => {
+  for (let i =0 ; i <13 ; i++) {
+    .style.display = "none";
+  }
+  for (let i =14 ; i <21 ; i++) {
+    .style.display = "block";
+  }
+  for (let i =22 ; i <44 ; i++) {
+    .style.display = "none";
+  }
+});
 
 
 
