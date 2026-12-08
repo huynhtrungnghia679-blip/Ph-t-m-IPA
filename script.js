@@ -15,3 +15,23 @@ tatca.addEventListener("click", () => {
   }
 });
 
+nguyenam.addEventListener("click", () => {
+  for (let i =0 ; i <20 ; i++) {
+    .style.display = "block";
+  }
+  for (let i =21 ; i <44 ; i++) {
+    .style.display = "none";
+  }
+});
+
+nguyenamdai.addEventListener("click", () => {
+  for (let i =0 ; i <5 ; i++) {
+    .style.display = "block";
+  }
+  for (let i =6 ; i <44 ; i++) {
+    .style.display = "none";
+  }
+});
+
+
+
