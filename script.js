@@ -33,5 +33,18 @@ nguyenamdai.addEventListener("click", () => {
   }
 });
 
+nguyenamngan.addEventListener("click", () => {
+  for (let i =0 ; i <5 ; i++) {
+    .style.display = "none";
+  }
+  for (let i =6 ; i <13 ; i++) {
+    .style.display = "block";
+  }
+  for (let i =14 ; i <44 ; i++) {
+    .style.display = "none";
+  }
+});
+
+
 
 
