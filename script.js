@@ -9,13 +9,3 @@ const phuamkhongrung = document.getElementById("phuamkhongrung");
 const noidung = document.querySelectorAll(".e");
 const amthanh = document.querySelectorAll("audio");
 
-tatca .addEventListener("click", () => { .style.display = "none"; .style.display = "block"; });
-nguyenam.addEventListener("click", () => { .style.display = "none"; .style.display = "block"; });
-nguyenamdai.addEventListener("click", () => { .style.display = "none"; .style.display = "block"; });
-nguyenamngan.addEventListener("click", () => { .style.display = "none"; .style.display = "block"; });
-nguyenamdoi.addEventListener("click", () => { .style.display = "none"; .style.display = "block"; });
-phuam.addEventListener("click", () => { .style.display = "none"; .style.display = "block"; });
-phuamrung.addEventListener("click", () => { .style.display = "none"; .style.display = "block"; });
-phuamkhongrung.addEventListener("click", () => { .style.display = "none"; .style.display = "block"; });
-noidung.addEventListener("click", () => { .style.display = "none"; .style.display = "block"; });
-amthanh.addEventListener("click", () => { .style.display = "none"; .style.display = "block"; });
