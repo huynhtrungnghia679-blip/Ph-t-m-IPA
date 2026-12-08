@@ -78,7 +78,7 @@ phuamrung.addEventListener("click", () => {
   }
 });
 
-.addEventListener("click", () => {
+phuamkhongrung.addEventListener("click", () => {
   for (let i =0 ; i <31 ; i++) {
     .style.display = "none";
   }
