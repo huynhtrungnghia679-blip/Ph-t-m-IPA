@@ -57,5 +57,36 @@ nguyenamdoi.addEventListener("click", () => {
   }
 });
 
+phuam.addEventListener("click", () => {
+  for (let i =0 ; i <21 ; i++) {
+    .style.display = "none";
+  }
+  for (let i =22 ; i <44 ; i++) {
+    .style.display = "block";
+  }
+});
+
+phuamrung.addEventListener("click", () => {
+  for (let i =0 ; i <21 ; i++) {
+    .style.display = "none";
+  }
+  for (let i =22 ; i <31 ; i++) {
+    .style.display = "block";
+  }
+  for (let i =32 ; i <44 ; i++) {
+    .style.display = "none";
+  }
+});
+
+.addEventListener("click", () => {
+  for (let i =0 ; i <31 ; i++) {
+    .style.display = "none";
+  }
+  for (let i =32 ; i <44 ; i++) {
+    .style.display = "block";
+  }
+});
+
+
 
 
