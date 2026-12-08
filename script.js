@@ -75,16 +75,6 @@ phuam.addEventListener("click", () => {
   nhomBB.style.display = "block";
 });
 
-phuamrung.addEventListener("click", () => {
-  nguyenAmA.style.display = "none";
-  phuAmB.style.display = "none";
-  nhomA.style.display = "none";
-  nhomAA.style.display = "none";
-  nhomAAA.style.display = "none";
-  nhomB.style.display = "none";
-  nhomBB.style.display = "block";
-});
-
 phuamkhongrung.addEventListener("click", () => {
   nguyenAmA.style.display = "none";
   phuAmB.style.display = "none";
@@ -93,6 +83,16 @@ phuamkhongrung.addEventListener("click", () => {
   nhomAAA.style.display = "none";
   nhomB.style.display = "block";
   nhomBB.style.display = "none";
+});
+
+phuamrung.addEventListener("click", () => {
+  nguyenAmA.style.display = "none";
+  phuAmB.style.display = "none";
+  nhomA.style.display = "none";
+  nhomAA.style.display = "none";
+  nhomAAA.style.display = "none";
+  nhomB.style.display = "none";
+  nhomBB.style.display = "block";
 });
 
 
