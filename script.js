@@ -9,3 +9,9 @@ const phuamkhongrung = document.getElementById("phuamkhongrung");
 const noidung = document.querySelectorAll(".e");
 const amthanh = document.querySelectorAll("audio");
 
+tatca.addEventListener("click", () => {
+  for (let i =0 ; i <44 ; i++) {
+    .style.display = "block";
+  }
+});
+
