@@ -6,6 +6,7 @@ const nguyenamdoi = document.getElementById("nguyenamdoi");
 const phuam = document.getElementById("phuam");
 const phuamrung = document.getElementById("phuamrung");
 const phuamkhongrung = document.getElementById("phuamkhongrung");
+const nguyenamphuam = document.querySelector(".nguyenamphuam")
 const nguyenAmA = document.querySelector(".nguyenam-A");
 const phuAmB = document.querySelector(".phuam-B");
 const nhomA = document.querySelector(".A");
