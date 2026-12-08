@@ -8,3 +8,14 @@ const phuamrung = document.getElementById("phuamrung");
 const phuamkhongrung = document.getElementById("phuamkhongrung");
 const noidung = document.querySelectorAll(".e");
 const amthanh = document.querySelectorAll("audio");
+
+tatca.addEventListener("click", () => {});
+nguyenam.addEventListener("click", () => {});
+nguyenamdai.addEventListener("click", () => {});
+nguyenamngan.addEventListener("click", () => {});
+nguyenamdoi.addEventListener("click", () => {});
+phuam.addEventListener("click", () => {});
+phuamrung.addEventListener("click", () => {});
+phuamkhongrung.addEventListener("click", () => {});
+noidung.addEventListener("click", () => {});
+amthanh.addEventListener("click", () => {});
