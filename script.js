@@ -1,8 +1,8 @@
-const  = document.getElementById("tatca");
-const  = document.getElementById("nguyenam");
-const  = document.getElementById("nguyenamdai");
-const  = document.getElementById("nguyenamngan");
-const  = document.getElementById("nguyenamdoi");
-const  = document.getElementById("phuam");
-const  = document.getElementById("phuamrung");
-const  = document.getElementById("phuamkhongrung");
+const tatca = document.getElementById("tatca");
+const nguyenam = document.getElementById("nguyenam");
+const nguyenamdai = document.getElementById("nguyenamdai");
+const nguyenamngan = document.getElementById("nguyenamngan");
+const nguyenamdoi = document.getElementById("nguyenamdoi");
+const phuam = document.getElementById("phuam");
+const phuamrung = document.getElementById("phuamrung");
+const phuamkhongrung = document.getElementById("phuamkhongrung");
