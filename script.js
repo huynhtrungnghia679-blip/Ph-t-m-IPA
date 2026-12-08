@@ -1,4 +1,4 @@
-⁴const tatca = document.getElementById("tatca");
+const tatca = document.getElementById("tatca");
 const nguyenam = document.getElementById("nguyenam");
 const nguyenamdai = document.getElementById("nguyenamdai");
 const nguyenamngan = document.getElementById("nguyenamngan");
@@ -6,6 +6,5 @@ const nguyenamdoi = document.getElementById("nguyenamdoi");
 const phuam = document.getElementById("phuam");
 const phuamrung = document.getElementById("phuamrung");
 const phuamkhongrung = document.getElementById("phuamkhongrung");
-const noidung = document.querySelectorAll(".e");
-const amthanh = document.querySelectorAll("audio");
+
 
