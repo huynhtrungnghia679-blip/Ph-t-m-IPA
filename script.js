@@ -6,3 +6,5 @@ const nguyenamdoi = document.getElementById("nguyenamdoi");
 const phuam = document.getElementById("phuam");
 const phuamrung = document.getElementById("phuamrung");
 const phuamkhongrung = document.getElementById("phuamkhongrung");
+const noidung = document.querySelectorAll(".e");
+const amthanh = document.querySelectorAll("audio");
