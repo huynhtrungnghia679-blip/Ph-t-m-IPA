@@ -17,6 +17,6 @@ const nhomBB = document.querySelector(".BB");
 
 phuam.addEventListener("click", () => {
   anHet();
-  nguyenamphuam.style.display = "none";
+  nguyenamphuam.style.display = "block";
   phuamB.style.display = "block"
 });
