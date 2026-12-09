@@ -15,4 +15,10 @@ const nhomAAA = document.querySelector(".AAA");
 const nhomB = document.querySelector(".B");
 const nhomBB = document.querySelector(".BB");
 
-    nnhomA.style.display = "none";
+    tatca.onclick = function () {
+        nguyenamphuam.style.setProperty("display", "block", "important");
+    };
+nguyenam.onclick = function () {
+    nguyenamA.style.setProperty("display", "block", "important");
+    phuamB.style.setProperty("display", "none", "important");
+};
