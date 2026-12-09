@@ -15,9 +15,4 @@ const nhomAAA = document.querySelector(".AAA");
 const nhomB = document.querySelector(".B");
 const nhomBB = document.querySelector(".BB");
 
-tatCa.addEventListener("click", () => {
-  anHet();
-  if (nguyenamphuam) {
-    nguyenamphuam.style.display = "none";
-  }
-});
+    nnhomA.style.display = "none";
